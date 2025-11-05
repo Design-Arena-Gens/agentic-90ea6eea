@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  background-color: #04060d;
+}
+
+body {
+  min-height: 100vh;
+  color: #f2f7ff;
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(91, 124, 250, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(circle at 85% 10%, rgba(255, 95, 158, 0.2), transparent 55%),
+    radial-gradient(circle at 70% 75%, rgba(56, 240, 225, 0.18), transparent 50%),
+    linear-gradient(160deg, #05070f 0%, #030208 100%);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -40%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    rgba(91, 124, 250, 0.12),
+    rgba(255, 95, 158, 0.05),
+    rgba(56, 240, 225, 0.12),
+    rgba(91, 124, 250, 0.12)
+  );
+  filter: blur(160px);
+  opacity: 0.55;
+  z-index: -2;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.25' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  z-index: 10;
+  mix-blend-mode: soft-light;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
